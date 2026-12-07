@@ -1,0 +1,80 @@
+<ng-template #username>
+    <mat-list>
+            <mat-list-item *ngFor="let user of users">
+                <button mat-button routerLink='/profile/{{user.username}}'>
+                    <mat-icon>person</mat-icon>
+                    {{user.username}}
+                </button>
+            </mat-list-item>
+        </mat-list> 
+</ng-template>
+<!-- search-container -->
+<div [class.search-container]="embed">
+    <mat-card class="search-card">
+        <div class="search-card-div">
+            <mat-form-field appearance="outline" class="search-form-field">
+                <mat-icon matPrefix>search</mat-icon>
+                <input matInput type="search" placeholder="{{'adminBoard.searchUsers' | translate}}" class="users-search-form-field-input" [formControl]="userSearchInput">
+            </mat-form-field>
+        </div>
+        <div class="search-tags-div">
+            <mat-chip-list>
+                <mat-chip *ngFor="let tag of selectedTags" (removed)="removeTag(tag)">
+                    {{tag.tagName}}
+                    <button matChipRemove>
+                        <mat-icon>cancel</mat-icon>
+                    </button>
+                </mat-chip>
+            </mat-chip-list>
+            <button mat-flat-button [matMenuTriggerFor]="searchMenu" aria-label="Tagovi">
+                <mat-icon>add</mat-icon>
+                <span>{{'tags'|translate}}</span>
+            </button>
+            <mat-menu #searchMenu="matMenu" xPosition="after" yPosition="below">
+                <button *ngFor="let tag of tags" mat-menu-item (click)="addTag(tag)">
+                    {{tag.tagName}}
+                </button>
+            </mat-menu>
+        </div>
+    </mat-card>
+    <div *ngIf="!usernameOnly; else username" class="search-card">
+        <mat-card *ngFor="let user of users" class="search-result-card">
+            <mat-card-header>
+                <mat-card-title class="search-title">
+                    <span>{{'settingsPage.username' | translate}}: {{user.username}}</span>
+                    <mat-chip-list aria-label="User tags">
+                        <mat-chip *ngFor="let chip of user.tags" color="primary">
+                            {{ chip.tagName }}
+                        </mat-chip>
+                    </mat-chip-list>
+                </mat-card-title>
+            </mat-card-header>
+            <mat-divider inset></mat-divider>
+            <mat-card-content class="search-result-card-content">
+                <div>
+                    
+                    <span><b>{{'settingsPage.firstName'|translate}}:</b> {{user.firstName}}</span>
+                    <br>
+                    <span><b>{{'settingsPage.lastName'|translate}}:</b> {{user.lastName}}</span>
+                    <br>
+                    <br>
+                    <span><b>{{'des'|translate}}: </b></span>
+                    <br>
+                    <span>{{user.description}}</span>
+                    <br>
+                    
+                </div>
+            </mat-card-content>
+            <mat-divider inset></mat-divider>
+            <mat-card-actions align="end">
+                <div class="search-result-card-actions-list">
+                    <a mat-raised-button color="primary" routerLink="/profile/{{user.username}}">
+                        <mat-icon>search</mat-icon>
+                        <span>{{'shw'|translate}}</span>
+                    </a>
+                </div>
+            </mat-card-actions>
+        </mat-card>
+    </div>
+    
+</div>

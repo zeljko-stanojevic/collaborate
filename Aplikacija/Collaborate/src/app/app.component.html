@@ -1,0 +1,64 @@
+<div class="app-component-container mat-app-background">
+    <mat-toolbar color="primary" class="app-component-navbar">
+        <div class="app-component-navabar-logo">
+            <a mat-button routerLink="/dashboard">
+                <mat-icon>groups</mat-icon>
+                <b>
+                    {{'SiteTitle'|translate}}
+                </b>
+            </a>
+        </div>
+        <div class="app-component-navbar-options">
+            <!-- <button mat-stroked-button *ngIf="user != null" routerLink="/profile/{{user.username}}"> {{user.username }}</button> -->
+            <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Podešavanja">
+                <mat-icon>settings</mat-icon>
+            </button>
+            <mat-menu #menu="matMenu" xPosition="before" yPosition="below">
+                <a mat-menu-item routerLink="/dashboard">
+                    <mat-icon>dashboard</mat-icon>
+                    <span>{{'homepage'|translate}}</span>
+                </a>
+                <a mat-menu-item routerLink="/settings">
+                    <mat-icon>settings</mat-icon>
+                    <span>{{'settings'|translate}} </span>
+                </a>
+                
+                <a *ngIf="isAdmin()" mat-menu-item routerLink="/adminboard">
+                    <mat-icon>notifications</mat-icon>
+                    <span> {{'adminBoard.notifications' | translate}}</span>
+                </a>
+                <button mat-menu-item [matMenuTriggerFor]="themes">
+                    <mat-icon>palette</mat-icon>
+                    <span>{{'themes'|translate}}</span>
+                </button>
+                <div class="app-component-navbar-options-country">
+                    <mat-button-toggle-group #group  ="matButtonToggleGroup" (change)="onValChange(group.value)">
+                        <mat-button-toggle value="en">EN</mat-button-toggle>
+                        
+                        <mat-button-toggle value ="rs" checked>RS</mat-button-toggle>
+                
+                    </mat-button-toggle-group>
+                </div>
+                
+            </mat-menu>
+            <mat-menu #themes="matMenu">
+                <button mat-menu-item (click)="swapStyleSheet('../node_modules/@angular/material/prebuilt-themes/deeppurple-amber.css')">Pink & Blue-grey</button>
+                <button mat-menu-item (click)="swapStyleSheet('../node_modules/@angular/material/prebuilt-themes/indigo-pink.css')">Indigo & Pink</button>
+                <button mat-menu-item (click)="swapStyleSheet('../node_modules/@angular/material/prebuilt-themes/pink-bluegrey.css')">Deep Purple & Amber</button>
+                <button mat-menu-item (click)="swapStyleSheet('../node_modules/@angular/material/prebuilt-themes/purple-green.css')">Purple & Green</button>
+            </mat-menu>
+        </div>
+    </mat-toolbar>
+
+
+    <div class="app-component-router-div">
+        <router-outlet></router-outlet>
+    </div>
+</div>
+
+<!-- 
+ "./node_modules/@angular/material/prebuilt-themes/deeppurple-amber.css",
+ "./node_modules/@angular/material/prebuilt-themes/indigo-pink.css",
+ "./node_modules/@angular/material/prebuilt-themes/pink-bluegrey.css",
+ "./node_modules/@angular/material/prebuilt-themes/purple-green.css",
+-->

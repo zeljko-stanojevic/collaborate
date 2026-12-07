@@ -1,0 +1,60 @@
+<ng-template #loading>
+    <div class="loading">
+      <mat-spinner></mat-spinner>
+    </div>
+  </ng-template>
+
+<div class="admin-board-component-container mat-app-background" *ngIf="issues.length > 0; else loading">
+    <mat-card class="admin-board-component-card">
+        <mat-card-header>
+            <mat-card-title>
+                <b> {{'adminBoard.title' | translate}} </b>
+            </mat-card-title>
+        </mat-card-header>
+        <mat-divider></mat-divider>
+        <mat-card-content class="administrator-card-content">
+            <mat-card>
+                <mat-card-header>
+                    <mat-card-title>
+                        <b> {{'adminBoard.notifications' | translate}} </b>
+                    </mat-card-title>
+                </mat-card-header>
+                <mat-divider></mat-divider>
+                <mat-card-content>
+                    <mat-card *ngFor="let issue of issues" class="notification-card">
+                        <mat-card-header>
+                            <mat-card-title class="title">
+                    
+                                <span> {{'adminBoard.notificationSubject'| translate}}: {{issue.subject}} </span>
+                            </mat-card-title>
+                    
+                        </mat-card-header>
+                        <mat-divider inset></mat-divider>
+                        <mat-card-content class="notification-card-content">
+                            <div>
+                    
+                                <span><b>{{'adminBoard.notificationContent' | translate}}: </b></span>
+                                <br>
+                                <span>{{issue.content}}</span>
+                                <br>
+                                <br>
+                                <span><b>{{'adminBoard.notificationSource' | translate}}:</b> {{issue.source}}</span>
+                            </div>
+                        </mat-card-content>
+                        <mat-divider inset></mat-divider>
+                        <mat-card-actions align="end">
+                            <div class="search-result-card-actions-list">
+                                
+                                <a mat-raised-button color="primary" routerLink="/profile/{{issue.source}}">
+                                    <mat-icon>person</mat-icon>
+                                    <span>{{'adminBoard.showUser'|translate}}</span>
+                                </a>
+                            </div>
+                        </mat-card-actions>
+                    </mat-card>
+                </mat-card-content>
+            </mat-card>
+        </mat-card-content>
+    </mat-card>
+    
+</div>

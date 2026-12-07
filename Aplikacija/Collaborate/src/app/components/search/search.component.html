@@ -1,0 +1,66 @@
+<div class="search-container mat-app-background">
+    <mat-card class="search-card">
+        <div class="search-card-div">
+            <mat-form-field appearance="outline" class="search-form-field">
+                <mat-icon matPrefix>search</mat-icon>
+                <input matInput type="search" placeholder=" Pretraži projekte" class="search-form-field-input">
+            </mat-form-field>
+        </div>
+        <div class="search-tags-div">
+
+            <mat-chip-list>
+                <mat-chip *ngFor="let tag of selectedTags" (removed)="removeTag(tag)">
+                    {{tag.tagName}}
+                    <button matChipRemove>
+                        <mat-icon>cancel</mat-icon>
+                    </button>
+                </mat-chip>
+            </mat-chip-list>
+            <button mat-flat-button [matMenuTriggerFor]="searchMenu" aria-label="Tagovi">
+                <mat-icon>add</mat-icon>
+                <span>{{'tags'|translate}}</span>
+            </button>
+            <mat-menu #searchMenu="matMenu" xPosition="after" yPosition="below">
+                <button *ngFor="let tag of tags" mat-menu-item (click)="addTag(tag)">
+                    {{tag.tagName}}
+                </button>
+            </mat-menu>
+        </div>
+    </mat-card>
+    <mat-card *ngFor="let proj of projects" class="search-result-card">
+        <mat-card-header>
+            <mat-card-title class="search-title">
+                <span>{{proj.projectName}}</span>
+                <mat-chip-list aria-label="Project tags">
+                    <mat-chip color="primary" *ngFor="let chip of proj.tags">
+                        {{chip.tagName}}
+                    </mat-chip>
+                </mat-chip-list>
+            </mat-card-title>
+        </mat-card-header>
+        <mat-divider inset></mat-divider>
+        <mat-card-content class="search-result-card-content">
+            <div>
+                <span><b>{{'des'|translate}}:</b></span>
+                <br>
+                <span>{{proj.description}}</span>
+                <br>
+                <br>
+                <!-- <span><b>{{'g'|translate}}:</b></span>
+                <br> -->
+                <!-- <span>TREBA DA SE DODAJU CILJEVI NEKI ALO?</span> -->
+                
+            </div>
+
+        </mat-card-content>
+        <mat-divider inset></mat-divider>
+        <mat-card-actions>
+            <div class="search-result-card-actions-list">
+                <span style="margin-left: 10px;"><b>{{'br1'|translate}}: </b><span>{{'projectDisplay.actions' | translate}}</span></span>
+                <button mat-flat-button color="accent" (click)="requestToJoin(proj.id)">
+                    {{'projectDisplay.joinProject' | translate}}
+                </button>
+            </div>
+        </mat-card-actions>
+    </mat-card>
+</div>

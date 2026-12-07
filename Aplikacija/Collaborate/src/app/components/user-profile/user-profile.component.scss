@@ -1,0 +1,78 @@
+.badge.badge-outline.badge-dark {
+    border-color: #324148;
+    color: #324148;
+}
+
+.container {
+    overflow: hidden;
+}
+
+.badge.badge-outline {
+    background: transparent;
+    border: 2px solid;
+}
+.right {
+    height: 70%;
+    
+}
+.card-header {
+    display:flex;
+    justify-content:space-between;
+}
+
+.badge {
+    font-weight: 500;
+    border-radius: 4px;
+    padding: 5px 7px;
+    font-size: 72%;
+    letter-spacing: 0.3px;
+    vertical-align: middle;
+    display: inline-block;
+    text-align: center;
+    text-transform: capitalize;
+}
+
+.float-right {
+    float: inline-end;
+}
+.item {
+    margin: 10px;
+    border-style: solid;
+    border-width: thin;
+    border-color: white;
+    border-radius: 30px;
+    padding: 15px;
+}
+.row {
+    display: flex;
+    flex-direction: row;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+}
+.profile-card {
+    width: 60%;
+    height: auto;
+    // background: #fff;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    padding: 20px;
+    box-sizing: border-box;
+    margin: auto;
+}
+
+.loading {
+    margin: 10% 0 0 50%;
+}
+.center {
+    margin: auto;
+}
+legend {
+    color: #fff;
+    padding: 3px 6px;
+    font-size: larger;
+    font-weight: bold;
+}
+

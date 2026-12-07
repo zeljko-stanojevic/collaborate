@@ -1,0 +1,115 @@
+<ng-template #loading>
+    <div class="loading">
+        <mat-spinner></mat-spinner>
+    </div>
+</ng-template>
+<ng-template #unfollow>
+    <button mat-flat-button class="right" (click)="followButtonClicked()" color="primary">
+        {{'userProfile.unfollow' | translate}}
+    </button>
+</ng-template>
+<div class="container" id="profile" *ngIf="user != null; else loading">
+    <mat-card class="profile-card">
+        <mat-card-header class="card-header">
+            <mat-card-title>{{'userProfile.details' | translate}}</mat-card-title>
+            <mat-card-subtitle>{{user.role | uppercase}}</mat-card-subtitle>
+            <button class="right" mat-flat-button *ngIf="!isFollowed; else unfollow" (click)="followButtonClicked()" color="primary">
+                {{'userProfile.follow' | translate}}
+            </button>
+        </mat-card-header>
+        <mat-divider inset> </mat-divider>
+        <mat-card-content>
+            <div class="center">
+                
+                    <fieldset>
+                        <legend> {{'userProfile.personalInformation' | translate}} </legend>
+                        <div class="row">
+                            <div class="column item">
+                                <span> {{'settingsPage.firstName' | translate}}: </span>
+                                <span> {{user.firstName}}</span>
+                            </div>
+
+                            <div class="column item">
+                                <span> {{'settingsPage.lastName' | translate}}: </span>
+                                <span> {{user.lastName}}</span>
+                            </div>
+
+                            <div class="column item">
+                                <span> {{'settingsPage.username' | translate}}: </span>
+                                <span> {{user.username}}</span>
+                            </div>
+                        </div>
+                        <div class="column item">
+                            <span> {{'settingsPage.description' | translate}}:</span>
+                            <span> {{user.description}} </span>
+                        </div>
+                        <div class="row">
+                            <div class="column item">
+                                <span> {{'userProfile.creationDate' | translate}}: </span>
+                                <span> {{user.creationDate | date}}</span>
+                            </div>
+                            <div class="column item">
+                                <span> {{'settingsPage.email' | translate}}: </span>
+                                <span> {{user.email}}</span>
+                            </div>
+                        </div>
+                    </fieldset>
+                
+                <div class="column">
+                    <fieldset>
+                        <legend> {{'userProfile.tags' | translate}}</legend>
+                        <div class="tags-container row">
+                            <mat-chip-list>
+                                <mat-chip *ngFor="let tag of tags">
+                                    {{tag.tagName}}
+                                </mat-chip>
+                            </mat-chip-list>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend> {{'userProfile.projects' | translate}}</legend>
+                        <table matSort (matSortChange)="sortData($event)">
+                            <tr>
+                                <th mat-sort-header="title"> {{'userProfile.projectName' | translate}}</th>
+                                <th mat-sort-header="date">{{'userProfile.dateCreated' | translate}}</th>
+                                <th mat-sort-header="completed">{{'userProfile.completed' | translate}}</th>
+                                <th mat-sort-header="memberLimit">{{'userProfile.memberLimit' | translate}}</th>
+                                <th mat-sort-header="role">{{'userProfile.role' | translate}}</th>
+                                <th mat-sort-header="actions">{{'userProfile.actions' | translate}}</th>
+                            </tr>
+                        
+                            <tr *ngFor="let project of projects">
+                                <td>{{project.projectName}}</td>
+                                <td>{{project.dateCreated | date}}</td>
+                                <td>{{project.isCompleted}}</td>
+                                <td>{{project.memberLimit}}</td>
+                                <td>{{project.role}}</td>
+                                <td><button mat-flat-button color="accent" (click)="joinProject(project.id)">{{'projectDisplay.joinProject' |
+                                        translate}}</button></td>
+                            </tr>
+                        </table>
+                    </fieldset>
+                </div>
+            </div>
+        </mat-card-content>
+        <mat-divider></mat-divider>
+        <mat-card-actions align="end">
+        
+            <button mat-flat-button color="accent" [matMenuTriggerFor]="projectsMenu">
+                {{'userProfile.invite' | translate}}
+            </button>
+            <mat-menu #projectsMenu="matMenu" xPosition="before" yPosition="above">
+                <button *ngFor="let project of myOwnProjects" mat-menu-item (click)="inviteUser(project.id)">
+                    {{project.projectName}}
+                </button>
+            </mat-menu>
+            <button mat-flat-button *ngIf="myAccount != null && myAccount.role == 'Administrator'" color="primary" (click)="promoteToAdmin()">
+                {{'userProfile.promoteToAdmin' | translate}}
+            </button>
+            <button mat-flat-button *ngIf="myAccount != null && myAccount.role == 'Administrator'" color="warn" (click)="deleteAccountAdmin()">
+                {{'userProfile.delete' | translate}}
+            </button>
+        
+        </mat-card-actions>
+    </mat-card>
+</div>

@@ -1,0 +1,206 @@
+<ng-template #noRequests>
+    <span> {{'noRequests'|translate}}</span>
+</ng-template>
+<div class="project-display-container mat-app-background">
+    <div *ngIf="!selectedProject" class="project-display-div">
+        {{'noActiveProjects' | translate}}
+    </div>
+    <div *ngIf="selectedProject" class="project-display-div">
+        <mat-card style="height: 100%; width: 100%;">
+            <mat-card-header>
+                    <mat-card-title class="title">
+                        {{selectedProject.projectName}}
+                    </mat-card-title>
+            </mat-card-header>
+            <mat-divider inset></mat-divider>
+            <mat-card-content>
+                <mat-tab-group animationDuration="0ms" dynamicHeight>
+                    <mat-tab label="{{'projectDisplay.tasks' | translate | uppercase}}">
+                        <div  class="tasks-tab">
+                            <div class="tasks-div">
+                                
+                                <div *ngFor="let quest of quests">
+                                    <div class="quest-row-1">
+                                        <button mat-icon-button  *ngIf="hasNestedChild2(quest)" (click)="questExpansionToggle(quests.indexOf(quest))">
+                                            <mat-icon>
+                                                {{ isExpanded(quests.indexOf(quest)) ? "expand_more" : "chevron_right" }}
+                                            </mat-icon>
+                                        </button>
+                                        <button mat-icon-button *ngIf="!hasNestedChild2(quest)" disabled></button>
+                                        <mat-checkbox
+                                                *ngIf="hasNestedChild2(quest)"
+                                                color="primary"
+                                                [checked]="descendantsAllSelected(quest)"
+                                                [indeterminate]="descendantsPartiallySelected(quest)"
+                                                (change)="questSelectionToggle(quest, $event.checked)">
+                                            <b>{{quest.title}}</b> - {{quest.description}}
+                                        </mat-checkbox>
+                                        <mat-checkbox
+                                                *ngIf="!hasNestedChild2(quest)"
+                                                color="primary"
+                                                [checked]="quest.isCompleted"
+                                                (change)="questSelectionToggle(quest, $event.checked)">
+                                            <b>{{quest.title}}</b> - {{quest.description}}
+                                        </mat-checkbox>
+                                        <button mat-icon-button routerLink="/addtask/{{selectedProject.id}}/add/placeholder/{{quest.id}}"><mat-icon>add</mat-icon></button>
+                                        <div class="test1" #buttons>   
+                                            <button mat-icon-button [matMenuTriggerFor]="menu1"><mat-icon>tune</mat-icon></button>  
+                                            <mat-menu #menu1="matMenu" yPosition="below" xPosition="before">
+                                                    <button mat-menu-item routerLink="/addtask/{{selectedProject.id}}/edit/{{quest.id}}/placeholder"><mat-icon>edit</mat-icon>Izmeni</button>
+                                                    <button mat-menu-item (click)="deleteTask('', quest.id)"><mat-icon>delete</mat-icon>Obriši</button>
+                                            </mat-menu>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="hasNestedChild2(quest) && isExpanded(quests.indexOf(quest))">
+                                        <div *ngFor="let subquest of quest.children" class="quest-row-1 tree-noChild">
+                                            <mat-checkbox
+                                                    color="accent"
+                                                    [(ngModel)]="subquest.isCompleted"
+                                                    (ngModelChange)="questAllSubtasksCompleted(quest)">
+                                                <b>{{subquest.title}}</b> - {{subquest.description}}
+                                            </mat-checkbox>
+                                            <div class="test1">
+                                                <button mat-icon-button [matMenuTriggerFor]="menu2" *ngIf="role == 'leader' || user!.role == 'Administrator'"><mat-icon>tune</mat-icon></button>  
+                                                <mat-menu #menu2="matMenu" yPosition="below" xPosition="before">
+                                                        <button mat-menu-item routerLink="/addtask/{{selectedProject.id}}/edit/{{quest.id}}/{{subquest.id}}"><mat-icon>edit</mat-icon>Izmeni</button>
+                                                        <button mat-menu-item (click)="deleteTask(quest.id, subquest.id)"><mat-icon>delete</mat-icon>Obriši</button>
+                                                </mat-menu>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tasks-buttons-and-actions">
+                                <div>
+
+                                </div>
+                                <button mat-raised-button color="primary" class="btn" routerLink="/addtask/{{selectedProject.id}}/add/placeholder/placeholder"><mat-icon>post_add</mat-icon>Dodaj task</button>
+                                <button mat-raised-button color="primary" class="btn" *ngIf="quests.length != 0" (click)="saveChanges()"><mat-icon>save</mat-icon>Sačuvaj izmene</button>
+                            </div>
+                        </div>
+                    </mat-tab>
+                    <mat-tab label="{{'projectDisplay.info' | translate | uppercase}}">
+                        <div class="column-flex">
+                            <div class="space-between-flex">
+                                <h2>
+                                    {{'projectDisplay.info' | translate}}
+                                </h2>
+                                <button mat-flat-button color="primary" *ngIf="role == 'leader' || user!.role == 'Administrator'" (click)="navigateToEdit()">
+                                    Izmeni
+                                </button>
+                            </div>
+                            
+                            <h4> {{'userProfile.projectName' | translate}} </h4>
+                            <label> {{selectedProject.projectName}} </label>
+                            <h4> {{'userProfile.dateCreated' | translate}} </h4>
+                            <label>{{selectedProject.dateCreated | date}}</label>
+                            <h4>{{'userProfile.memberLimit' | translate}}</h4>
+                            <label> {{selectedProject.memberLimit}} </label>
+                            <h4> {{'settingsPage.description' | translate}} </h4>
+                            <label> {{selectedProject.description}}</label>
+                            <div>
+                                <h2> Saradnici </h2>
+                                <table matSort (matSortChange)="sortData($event)">
+                                    <tr>
+                                        <th mat-sort-header="username"> {{'userProfile.projectName' | translate}}</th>
+                                        <th mat-sort-header="email"> {{'settingsPage.email' | translate}} </th>
+                                        <th mat-sort-header="firstName">{{'settingsPage.firstName' | translate}}</th>
+                                        <th mat-sort-header="lastName">{{'settingsPage.lastName' | translate}}</th>
+                                        <th mat-sort-header="creationDate">{{'userProfile.dateCreated' | translate}}</th>
+                                        
+                                        <th mat-sort-header="actions">{{'userProfile.actions' | translate}}</th>
+                                    </tr>
+                                    
+                                    <tr *ngFor="let user of members">
+                                        <td>{{user.username}}</td>
+                                        <td>{{user.email}}</td>
+                                        <td>{{user.firstName}}</td>
+                                        <td>{{user.lastName}}</td>
+                                        <td>{{user.creationDate | date}}</td>
+                                        
+                                        <td>
+                                            <button mat-flat-button color="accent" [matMenuTriggerFor]="userMenu">
+                                                Akcije
+                                            </button>
+                                            <mat-menu #userMenu="matMenu">
+                                                <button mat-flat-button *ngIf="role == 'leader' || user!.role == 'Administrator'" (click)="promoteToLeader(user.username)">
+                                                    Promote to Leader
+                                                </button>
+                                                <button mat-flat-button routerLink="/profile/{{user.username}}">
+                                                    View Profile
+                                                </button>
+                                                <button mat-flat-button *ngIf="role == 'leader' || user!.role == 'Administrator'" (click)="kickFromProject(user.username)">
+                                                    Remove from project
+                                                </button>
+                                            </mat-menu>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </mat-tab>
+                    <mat-tab *ngIf="role == 'leader' || user!.role == 'Administrator'" label="{{'projectDisplay.leader' | translate | uppercase}}">
+                        <div class="row-flex">
+
+                            <div  class="leader-tab-container">
+                                <h3> {{'projectDisplay.requests' | translate}} </h3>
+                                <mat-list *ngIf="requests.length > 0; else noRequests">
+                                    <mat-list-item class="row" *ngFor="let request of requests">
+                                        <button mat-flat-button mat-button routerLink="/profile/{{request.username}}">
+                                            {{request.username}}
+                                        </button>
+                                        <button mat-icon-button (click)="reply(true, request.username)">
+                                            <mat-icon>done</mat-icon>
+                                        </button>
+                                        <button mat-icon-button (click)="reply(false, request.username)">
+                                            <mat-icon>close</mat-icon>
+                                        </button>
+                                    </mat-list-item>
+                                </mat-list>
+                            </div>
+                            <div class="leader-tab-container">
+                                <h3>{{'projectDisplay.tags' | translate}}</h3>
+                                <mat-chip-list>
+                                    <mat-chip *ngFor="let tag of projectTags" (removed)="removeTag(tag)">
+                                        {{tag.tagName}}
+                                        <button matChipRemove>
+                                            <mat-icon>cancel</mat-icon>
+                                        </button>
+                                    </mat-chip>
+                                </mat-chip-list>
+                                <button mat-flat-button [matMenuTriggerFor]="searchMenu" aria-label="Tagovi" (click)="updateMenuTags()">
+                                    <mat-icon>add</mat-icon>
+                                    <span>{{'tags'|translate}}</span>
+                                </button>
+                                <mat-menu #searchMenu="matMenu" xPosition="after" yPosition="below">
+                                    <button *ngFor="let tag of menuTags" mat-menu-item (click)="addTag(tag)">
+                                        {{tag.tagName}}
+                                    </button>
+                                </mat-menu>
+                                <button mat-raised-button color="primary" (click)="submitTags()">
+                                    {{'settingsPage.save' | translate}}
+                                </button>
+                            </div>
+                            
+                                
+                            
+                        </div>
+                        <div class="leader-tab-container">
+                            <h3> {{'projectDisplay.recommendations' | translate}} </h3>
+                            
+                            <button mat-raised-button color="primary" (click)="getRecommendations()"> {{'projectDisplay.generateRecommendations' | translate}} </button>
+                            <div *ngIf="recommendations.length > 0">
+                                <mat-list-item *ngFor="let user of recommendations">
+                                    <button mat-button routerLink='/profile/{{user.username}}'>
+                                        <mat-icon>person</mat-icon>
+                                        {{user.username}}
+                                    </button>
+                                </mat-list-item>
+                            </div>
+                        </div>
+                    </mat-tab>
+                </mat-tab-group>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>

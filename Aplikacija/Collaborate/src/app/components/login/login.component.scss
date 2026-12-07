@@ -1,0 +1,23 @@
+.login-component-container {
+    height: 100%;
+    width: 100%;
+
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-component-card {
+    width: 300px;
+
+
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: flex-start;
+    
+
+}
+.login-component-field {
+    width: 300px;
+}

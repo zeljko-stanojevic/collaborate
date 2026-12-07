@@ -1,0 +1,38 @@
+<div class="report-component-container mat-app-background">
+    <mat-card class="report-component-card">
+        <mat-card-header>
+            <mat-card-title>
+                <b><mat-icon>bug_report</mat-icon>  {{'repo'|translate}} </b>
+            </mat-card-title>
+        </mat-card-header>
+        <mat-card-content class="report-component-card-content">
+            <mat-tab-group>
+                <mat-tab label="{{'issue.tabTitle'|translate}}">
+                    <div class="info-div">
+                        <div class="info" [formGroup]="issue">
+                            <h4>{{'inf'|translate}}</h4>
+                            <mat-form-field appearance="outline">
+                                <mat-label>
+                                    {{'vrs'|translate}}
+                                </mat-label>
+                                <input matInput formControlName="subject">
+                            </mat-form-field>
+                            <mat-form-field appearance="outline">
+                                <mat-label>
+                                    {{'des'|translate}}
+                                </mat-label>
+                                <textarea matInput formControlName="content"></textarea>
+                            </mat-form-field>
+                            
+                                <mat-checkbox color="primary" formControlName="isUrgent"> {{'issue.urgent' | translate}} </mat-checkbox>
+                            
+                            <button mat-raised-button color="primary">
+                                {{'prij'|translate}} 
+                            </button>
+                        </div>
+                    </div>
+                </mat-tab>
+            </mat-tab-group>
+        </mat-card-content>
+    </mat-card>
+</div>

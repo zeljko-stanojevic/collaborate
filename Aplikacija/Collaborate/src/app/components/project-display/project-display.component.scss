@@ -1,0 +1,104 @@
+.project-display-container {
+    flex: 1 0 auto;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: flex-start;
+    align-items: center;
+
+    padding: 20px 3% 20px 3%;
+    height: 100%;
+    width: 100%;
+
+}
+.project-display-div {
+    box-sizing: border-box;
+
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: flex-start;
+    
+    height: 100%;
+    width: 100%;
+}
+.title {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    text-transform:uppercase;
+
+    span:first-child {
+        margin-right: 20px;
+    }
+}
+.project-display-card-content {
+    padding: 0px 20px 0px 10px;
+    margin: 10px;
+    box-sizing: border-box;
+    height: 100%;
+    width: 100%;
+    
+}
+
+.tree-invisible {
+    display: none;
+}
+
+.tree-toplevel-noChild {
+    padding-left: 40px;
+}
+
+.tree-noChild {
+    padding-left: 80px;
+}
+
+
+.tasks-tab {
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: space-between;
+    width: 100%;
+    flex-grow: 1;
+
+}
+
+.tasks-buttons-and-actions {
+
+}
+
+.quest-row-1 {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.test1 {
+    margin-left: auto;
+}
+
+.btn {
+    margin-top: 10px;
+    margin-right: 10px;
+}
+
+.row-flex {
+    display: flex;
+    flex-direction: row;
+}
+
+.column-flex {
+    display: flex;
+    flex-direction: column;
+}
+
+.leader-tab-container {
+    margin: 10px;
+}
+
+.space-between-flex {
+    display:flex;
+    justify-content:space-between;
+}

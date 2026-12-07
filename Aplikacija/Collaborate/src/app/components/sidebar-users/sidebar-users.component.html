@@ -1,0 +1,33 @@
+<!-- razmisljam da dodam neki selection ovde da mogu da menjam sta se prikazuje  [(value)]="selectedValue" skinuto, ubaceno ovo sto je sad, double check-->
+<mat-select class="select-tab" [(ngModel)]="selectedValue" (selectionChange)="changeTab()" [value]="selectedValue">
+    <mat-option value="search">{{'sidebarUsers.search' | translate}}</mat-option>
+    <mat-option value="followers">{{'sidebarUsers.followers' | translate}}</mat-option>
+    <mat-option value="following">{{'sidebarUsers.following' | translate}}</mat-option>
+</mat-select>
+<mat-tab-group header-less-tabs [(selectedIndex)]="tabIndex" #tabs>
+    <mat-tab >
+        <app-user-search [usernameOnly]="true">
+
+        </app-user-search>
+    </mat-tab>
+    <mat-tab>
+        <mat-list>
+            <mat-list-item *ngFor="let user of followers">
+                <button mat-button routerLink='/profile/{{user.username}}'>
+                    <mat-icon>person</mat-icon>
+                    {{user.username}}
+                </button>
+            </mat-list-item>
+        </mat-list>
+    </mat-tab>
+    <mat-tab>
+        <mat-list>
+            <mat-list-item *ngFor="let user of following">
+                <button mat-button routerLink='/profile/{{user.username}}'>
+                    <mat-icon>person</mat-icon>
+                    {{user.username}}
+                </button>
+            </mat-list-item>
+        </mat-list>
+    </mat-tab>
+</mat-tab-group>

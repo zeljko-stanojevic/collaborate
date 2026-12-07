@@ -1,0 +1,30 @@
+.new-quest-component-container {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.new-quest-component-card {
+    width: 400px;
+
+
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: flex-start;
+
+}
+
+.card-content {
+    width: 100%;
+    height: 100%;
+    flex-grow: 0;
+    flex-shrink: 0;
+}
+
+.new-quest-component-field {
+    width: 100%;
+}

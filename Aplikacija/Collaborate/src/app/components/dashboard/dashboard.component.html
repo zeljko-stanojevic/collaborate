@@ -1,0 +1,64 @@
+<div class="dashboard-component-container mat-app-background">
+    <mat-drawer-container hasBackdrop="false" class="dashboard-component-drawer-container">
+        <mat-drawer mode="push" opened class="dashboard-component-drawer">
+            <div class="drawer-title">
+                <mat-label>
+                    <span style="margin-left: 4%;">{{'myprojects'|translate}}: </span>
+                </mat-label>
+            </div>
+            <div class="dashboard-component-drawer-div">
+                <mat-divider></mat-divider>
+                <mat-selection-list #projects [multiple]="false">
+                    <mat-list-option
+                        *ngFor="let project of userProjects, let i = index"
+                        (click)="showProject(i)"
+                        [selected]="i == 0">
+                        {{project.projectName}}
+                    </mat-list-option>
+                </mat-selection-list>
+            </div>
+            <div class="drawer-buttons-div">
+                <button mat-raised-button color="primary" class="btn" routerLink="/newproject/false">
+                    <mat-icon>add_circle_outline</mat-icon> {{'makepr'|translate}}
+                </button>
+                <button mat-raised-button color="primary" class="btn" (click)="showSearch()">
+                    <mat-icon>search</mat-icon> {{'searchprojects'|translate}}
+                </button>
+            </div>
+        </mat-drawer>
+        <mat-drawer-content class="dashboard-component-drawer-content">
+            <div class="content-left">
+                <app-search *ngIf="toggleSearch"></app-search>
+                <app-project-display *ngIf="!toggleSearch"></app-project-display>
+            </div>
+            <div class="content-right">
+                <mat-card class="card-right">
+                    <mat-card-header>
+                        <mat-card-title>
+                            {{'associates'|translate}}
+                        </mat-card-title>
+                    </mat-card-header>
+                    <mat-divider inset></mat-divider>
+                    <mat-card-content>
+                        <app-sidebar-users>
+                        </app-sidebar-users>
+                        
+                    </mat-card-content>
+                </mat-card>
+                <app-invites class="card-right-invites"></app-invites>
+                <mat-card class="card-right-options">
+                    <mat-card-content>
+                        <div class="card-right-div">
+                            <a mat-stroked-button color="accent" routerLink="/report">
+                                {{'reportpr'|translate}}
+                            </a>
+                            <a mat-stroked-button color="accent" class="logout" routerLink="/">
+                                {{'logout'|translate}}
+                            </a>
+                        </div>
+                    </mat-card-content>
+                </mat-card>
+            </div>
+        </mat-drawer-content>
+    </mat-drawer-container>
+</div>

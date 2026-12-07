@@ -1,0 +1,43 @@
+.projects-list-component-container {
+    flex: 1 0 auto;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: flex-start;
+    align-items: center;
+
+    padding: 0 5%;
+}
+
+.projects-list-component-card {
+    width: 100%;
+    margin-top: 20px;
+    
+    box-sizing: border-box;
+
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: space-between;
+}
+.title {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: flex-start;
+    align-items: center;
+
+    span:first-child {
+        margin-right: 20px;
+    }
+}
+
+
+.projects-list-component-card-actions-list {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    align-items: center;
+}
+.projects-list-component-card-content {
+    margin: 10px;
+}

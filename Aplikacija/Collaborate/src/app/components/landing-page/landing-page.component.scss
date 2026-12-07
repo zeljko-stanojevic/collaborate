@@ -1,0 +1,38 @@
+.landing-page-container {
+    height: 100%;
+
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    align-items: stretch;
+    row-gap: 5%;
+}
+.landing-page-text {
+    flex-grow: 1;
+    height: 60%;
+
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: flex-end;
+    align-items: center;
+}
+.landing-page-title {
+    font-size: 10em;
+}
+.landing-page-description {
+    font-size: 1.2em;
+}
+.landing-page-buttons {
+    flex-grow: 1;
+    height: 40%;
+
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: center;
+    align-items: flex-start;
+    column-gap: 1%;
+}
+
+a.landing-page-button {
+    padding: 0% 3%;
+}

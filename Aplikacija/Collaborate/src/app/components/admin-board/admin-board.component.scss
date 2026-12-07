@@ -1,0 +1,66 @@
+.admin-board-component-container {
+    flex: 1 0 auto;
+    box-sizing: border-box;
+    padding: 0 5%;
+    width: 90%;
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.notifications-container {
+    width: 100%;
+    margin-top: 20px;
+    box-sizing: border-box;
+}
+
+.administrator-card-content {
+    display: flex;
+    flex-flow: row nowrap;
+}
+
+.notification-card-content {
+    width: 100%;
+    margin-top: 20px;
+    
+    box-sizing: border-box;
+
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: space-between;
+    
+}
+
+.title {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: flex-start;
+    align-items: center;
+
+    span:first-child {
+        margin-right: 20px;
+    }
+}
+
+.notification-card {
+    width: 100%;
+    margin-top: 20px;
+    
+    box-sizing: border-box;
+
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: space-between;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 10px;
+}
+
+.search-result-card-actions-list {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    align-items: center;
+}
+

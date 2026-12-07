@@ -1,0 +1,31 @@
+<div class="projects-list-component-container mat-app-background">
+    <mat-card *ngFor="let proj of projects" class="projects-list-component-card">
+        <mat-card-header>
+            <mat-card-title class="title">
+                <span>{{proj.projectName}}</span>
+                
+            </mat-card-title>
+        </mat-card-header>
+        <mat-divider inset></mat-divider>
+        <mat-card-content class="projects-list-component-card-content">
+            <div>
+                <span><b>{{'des'|translate}}:</b></span>
+                <br>
+                <span>{{proj.description}}</span>
+                <br>
+                <br>
+            </div>
+
+        </mat-card-content>
+        <mat-divider inset></mat-divider>
+        <mat-card-actions>
+            <div class="projects-list-component-card-actions-list">
+                <span style="margin-left: 10px;"><b>{{'br1'|translate}}: </b><span>20</span></span>
+                <a mat-raised-button color="primary" routerLink="/login">
+                    <mat-icon>search</mat-icon>
+                    <span>{{'projectDisplay.loginToJoin'|translate}}</span>
+                </a>
+            </div>
+        </mat-card-actions>
+    </mat-card>
+</div>

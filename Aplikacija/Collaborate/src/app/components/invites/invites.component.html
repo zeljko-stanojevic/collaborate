@@ -1,0 +1,27 @@
+<mat-card class="invites-container">
+    <mat-card-header>
+        <mat-card-title>
+            <!-- {{'associates'|translate}}: -->
+            <span>
+                {{'invites' | translate}}
+            </span>
+            
+        </mat-card-title>
+    </mat-card-header>
+    <mat-divider inset></mat-divider>
+    <mat-card-content>
+        <mat-list>
+            <mat-list-item class="row" *ngFor="let invite of invites">
+                <button mat-flat-button mat-button>
+                    {{invite.projectId}}
+                </button>
+                <button mat-icon-button (click)="reply(true, invite.projectId)">
+                    <mat-icon>done</mat-icon>
+                </button>
+                <button mat-icon-button (click)="reply(false, invite.projectId)">
+                    <mat-icon>close</mat-icon>
+                </button>
+            </mat-list-item>
+        </mat-list>
+    </mat-card-content>
+</mat-card>
